@@ -1,12 +1,17 @@
 pipeline {
     agent any
     tools {
-        nodejs 'NodeJS' // هادي هي ديك السمية لي عطيناها فـ Jenkins قبيلة
+        nodejs 'NodeJS'
     }
     stages {
         stage('Installation des dépendances') {
             steps {
                 bat 'npm install'
+            }
+        }
+        stage('Tests') {
+            steps {
+                bat 'npm test'
             }
         }
         stage('Build') {
