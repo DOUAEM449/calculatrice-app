@@ -16,8 +16,13 @@ pipeline {
         }
         stage('Build') {
             steps {
-                echo 'Build terminé avec succès !'
+                echo 'Build en cours...'
             }
+        }
+    }
+    post {
+        success {
+            echo 'Bravo, déploiement réussi !'
         }
     }
 }
